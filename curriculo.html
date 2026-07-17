@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currículo - Gabriel Almeida Figueredo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #eef1f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .curriculo {
+            max-width: 850px;
+            width: 100%;
+            min-height: 1070px;
+            max-height: 1090px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 15px 55px rgba(0, 0, 0, 0.12);
+            padding: 30px 38px 25px 38px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== BARRA LATERAL DECORATIVA ===== */
+        .curriculo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #0a1e2f 0%, #1a3a5c 50%, #2a5a7c 100%);
+            border-radius: 10px 0 0 10px;
+        }
+
+        /* ===== TOPO ===== */
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #e8edf4;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            padding-left: 6px;
+        }
+
+        .nome-titulo h1 {
+            font-size: 30px;
+            color: #0a1e2f;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            margin-bottom: 2px;
+        }
+
+        .nome-titulo h1 strong {
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .nome-titulo .subtitulo {
+            font-size: 14px;
+            color: #4a6a8a;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            background: #eef2f7;
+            display: inline-block;
+            padding: 1px 14px;
+            border-radius: 20px;
+        }
+
+        .info-contato {
+            text-align: right;
+            font-size: 13px;
+            color: #2c3e50;
+            line-height: 1.7;
+            padding-top: 2px;
+        }
+
+        .info-contato .linha {
+            display: block;
+        }
+
+        .info-contato .icone {
+            display: inline-block;
+            width: 20px;
+            font-weight: 400;
+            color: #1a3a5c;
+        }
+
+        .info-contato .valor {
+            font-weight: 500;
+            color: #1a2a3a;
+        }
+
+        /* ===== SEÇÕES ===== */
+        .secao {
+            margin-bottom: 14px;
+            padding-left: 6px;
+        }
+
+        .secao h2 {
+            font-size: 13px;
+            color: #0a1e2f;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-weight: 700;
+            border-bottom: 2px solid #e8edf4;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .secao h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #1a3a5c;
+        }
+
+        .secao h2 span {
+            background: #1a3a5c;
+            color: #fff;
+            padding: 1px 12px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-left: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .secao p {
+            color: #1e2b39;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* ===== PERFIL ===== */
+        .perfil-texto {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #1e2b39;
+            text-align: justify;
+            padding: 0 2px;
+        }
+
+        .perfil-texto strong {
+            color: #0a1e2f;
+            font-weight: 700;
+        }
+
+        .perfil-texto .destaque-azul {
+            color: #1a3a5c;
+            font-weight: 600;
+        }
+
+        /* ===== EXPERIÊNCIA ===== */
+        .exp-item {
+            margin-bottom: 12px;
+            padding: 10px 16px 10px 16px;
+            background: #f8faff;
+            border-radius: 6px;
+            border-left: 4px solid #1a3a5c;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .exp-header .cargo {
+            font-weight: 700;
+            font-size: 15px;
+            color: #0a1e2f;
+        }
+
+        .exp-header .empresa {
+            font-weight: 600;
+            color: #1a3a5c;
+            font-size: 14px;
+        }
+
+        .exp-header .periodo {
+            font-size: 12px;
+            color: #4a6a7a;
+            background: #eef2f7;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .exp-descricao {
+            font-size: 12.5px;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-top: 3px;
+        }
+
+        .exp-descricao strong {
+            color: #0a1e2f;
+        }
+
+        .exp-descricao ul {
+            list-style: none;
+            padding-left: 16px;
+            margin-top: 3px;
+        }
+
+        .exp-descricao ul li {
+            padding: 2px 0 2px 18px;
+            position: relative;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+
+        .exp-descricao ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #1a3a5c;
+            font-weight: 700;
+        }
+
+        /* ===== GRID FORMAÇÃO + IDIOMAS ===== */
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 40px;
+            padding: 2px 0;
+        }
+
+        .grid-info .col h3 {
+            font-size: 12px;
+            color: #4a6a8a;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+
+        .grid-info .col p {
+            font-size: 13px;
+            color: #1e2b39;
+            line-height: 1.6;
+        }
+
+        .grid-info .col ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .grid-info .col ul li {
+            padding: 2px 0 2px 20px;
+            position: relative;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1e2b39;
+        }
+
+        .grid-info .col ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1a3a5c;
+            font-weight: 700;
+        }
+
+        /* ===== COMPETÊNCIAS ===== */
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1px 12px;
+            padding: 1px 0;
+        }
+
+        .competencias-grid .item {
+            padding: 4px 0 4px 20px;
+            position: relative;
+            font-size: 12.5px;
+            color: #1e2b39;
+            line-height: 1.5;
+        }
+
+        .competencias-grid .item::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #1a3a5c;
+            font-size: 10px;
+            top: 5px;
+        }
+
+        /* ===== IMPRESSÃO ===== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .curriculo {
+                max-width: 100%;
+                min-height: 100vh;
+                max-height: none;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 18px 24px 14px 24px;
+            }
+            .curriculo::before {
+                display: none;
+            }
+            .exp-item {
+                background: #f8faff;
+                border-left-color: #1a3a5c;
+            }
+            .exp-header .periodo {
+                background: #eef2f7;
+            }
+            .secao h2 {
+                border-bottom-color: #d0d6df;
+            }
+            .secao h2::after {
+                background: #1a3a5c;
+            }
+            .topo {
+                border-bottom-color: #d0d6df;
+            }
+            .nome-titulo .subtitulo {
+                background: #eef2f7;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .curriculo {
+                padding: 16px 14px;
+                min-height: auto;
+                max-height: none;
+            }
+            .curriculo::before {
+                display: none;
+            }
+            .topo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .info-contato {
+                text-align: left;
+                margin-top: 6px;
+            }
+            .grid-info {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+            .competencias-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .exp-header .periodo {
+                margin-top: 3px;
+            }
+            .exp-item {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="curriculo">
+
+        <!-- ===== TOPO ===== -->
+        <header class="topo">
+            <div class="nome-titulo">
+                <h1><strong>Gabriel</strong> Almeida Figueredo</h1>
+                <div class="subtitulo">Mecânico de Motos | Vigilante Patrimonial</div>
+            </div>
+            <div class="info-contato">
+                <span class="linha"><span class="icone">📍</span> <span class="valor">São Mateus – ES</span></span>
+                <span class="linha"><span class="icone">📞</span> <span class="valor">(27) 99526-9613</span></span>
+                <span class="linha"><span class="icone">✉️</span> <span class="valor">gbzingabriel83@gmail.com</span></span>
+            </div>
+        </header>
+
+        <!-- ===== PERFIL ===== -->
+        <section class="secao">
+            <h2>Perfil Profissional</h2>
+            <p class="perfil-texto">
+                Profissional com <strong>6 anos de experiência consolidada como mecânico de motos</strong>,
+                atuando desde 2020 com diagnóstico, manutenção preventiva e corretiva de motores,
+                sistemas elétricos, câmbio e suspensão. Complementa sua trajetória com
+                <span class="destaque-azul">1 ano de atuação como vigilante noturno</span>,
+                desenvolvendo habilidades em segurança patrimonial, monitoramento e controle de acesso.
+                Reconhecido pela <strong>proatividade, comprometimento e excelente relacionamento interpessoal</strong>,
+                busca oportunidade para agregar valor em ambiente que valorize versatilidade e dedicação.
+            </p>
+        </section>
+
+        <!-- ===== EXPERIÊNCIA ===== -->
+        <section class="secao">
+            <h2>Experiência Profissional <span>6 anos</span></h2>
+
+            <!-- Experiência 1 - Mecânico -->
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="cargo">Mecânico de Motos</span>
+                    <span class="empresa">Lino Motos</span>
+                    <span class="periodo">Abril 2020 – Atual</span>
+                </div>
+                <div class="exp-descricao">
+                    <strong>Responsabilidades:</strong>
+                    <ul>
+                        <li>Diagnóstico e reparo de motocicletas das principais marcas do mercado</li>
+                        <li>Manutenções preventivas e corretivas em motores, câmbio, suspensão e sistema elétrico</li>
+                        <li>Atendimento ao cliente, elaboração de orçamentos e orientação técnica</li>
+                        <li>Controle de estoque de peças e ferramentas, garantindo eficiência operacional</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Experiência 2 - Vigilante -->
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="cargo">Vigilante Noturno</span>
+                    <span class="empresa">Forseg</span>
+                    <span class="periodo">Maio 2025 – Maio 2026</span>
+                </div>
+                <div class="exp-descricao">
+                    <strong>Responsabilidades:</strong>
+                    <ul>
+                        <li>Vigilância e monitoramento noturno de áreas industriais de corte e carregamento de eucalipto</li>
+                        <li>Controle de acesso de veículos, colaboradores e visitantes</li>
+                        <li>Rondas periódicas para prevenção de incidentes e invasões</li>
+                        <li>Registro e comunicação imediata de ocorrências à supervisão</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FORMAÇÃO + IDIOMAS ===== -->
+        <section class="secao">
+            <h2>Formação &amp; Idiomas</h2>
+            <div class="grid-info">
+                <div class="col">
+                    <h3>📘 Formação</h3>
+                    <p><strong>Ensino Médio Completo</strong><br />EMEF Bom Sucesso</p>
+                    <p style="margin-top:3px; font-size:12px; color:#4a6a8a;">Conclusão: 2020</p>
+                </div>
+                <div class="col">
+                    <h3>🌐 Idiomas</h3>
+                    <ul>
+                        <li><strong>Português</strong> – Língua materna (fluente)</li>
+                        <li><strong>Inglês</strong> – Nível básico (leitura técnica)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COMPETÊNCIAS ===== -->
+        <section class="secao">
+            <h2>Competências <span>diferenciais</span></h2>
+            <div class="competencias-grid">
+                <div class="item">Diagnóstico e reparo de motores</div>
+                <div class="item">Manutenção preventiva e corretiva</div>
+                <div class="item">Sistemas elétricos automotivos</div>
+                <div class="item">Vigilância patrimonial</div>
+                <div class="item">Controle de acesso e rondas</div>
+                <div class="item">Atendimento ao cliente</div>
+                <div class="item">Trabalho em equipe</div>
+                <div class="item">Proatividade e responsabilidade</div>
+                <div class="item">Gestão de estoque de peças</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
